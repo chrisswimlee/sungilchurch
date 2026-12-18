@@ -1,0 +1,36 @@
+---
+description: Project context for the Sungil Church WordPress.com site (sungilchurch.org)
+alwaysApply: true
+---
+
+# Sungil Church — sungilchurch.org
+
+Korean Methodist church in Koreatown LA (성령과 함께 일하는 교회 / Working with Holy Spirit Church).
+Primary language: Korean, with some English. YouTube: https://www.youtube.com/@wwhsc
+
+## Platform (important)
+- **WordPress.com Simple site** (site ID `236720219`) — NOT self-hosted.
+- No SSH/SFTP, no PHP or theme-file editing, no direct MySQL/`$wpdb` access, no local codebase.
+- All reads/writes go through the **WordPress.com MCP server** (`user-WordPress.com`).
+
+## Site structure
+- **Theme:** Cortado (`pub/cortado`), block/FSE theme.
+- **Homepage:** content lives in the FSE template `pub/cortado//front-page` (not a page). Footer: `pub/cortado//footer`.
+- **Pages:** About (id `1`, slug `about`), Sermons (id `100`, slug `sermons`). No custom post types.
+- Sermons page embeds the latest YouTube video; homepage has hero + Find Us columns with Jetpack map.
+- Service times (canonical): 주일 1부 오전 8:00 · 2부 오전 11:00 · 금요 기도회 오후 8:00. Address: 2666 W Pico Blvd, Los Angeles, CA 90006. Parking is in the back.
+
+## MCP usage
+- Page/post bodies: `wpcom-mcp-content-authoring` → `pages.get` / `pages.update` (use `context: "edit"` for raw block markup).
+- Templates, template parts, navigation, global styles: `wpcom-mcp-site-editing`.
+- Design tokens: `wpcom-mcp-site-editor-context` → `theme.presets`.
+- Pass `wpcom_site: "sungilchurch.org"` or `"236720219"`. The `wpcom-user-sites` ability is disabled — go straight to site-scoped tools.
+- All create/update/delete calls require `user_confirmed: true` in params.
+- If permission errors appear, re-run `mcp_auth`; if abilities show as disabled, they must be enabled at https://wordpress.com/me/mcp.
+- After writes, check `_content_warnings` in the response and share view/edit links.
+
+## Content & styling conventions
+- Write block markup (Gutenberg comments), never raw HTML-only content.
+- Use theme preset tokens: colors `primary` / `background` / `tertiary`, font sizes `small` / `medium` / `large` / `huge` (`has-*` classes).
+- Do NOT hard-code HSL/hex colors or font stacks (Inter, Playfair, Noto Serif KR) — earlier cleanup removed these.
+- Keep Korean as the primary content language; keep service times consistent everywhere (footer, homepage, About).

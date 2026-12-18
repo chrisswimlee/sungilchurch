@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기도 요청 | 성일교회</title>
+<meta name="description" content="성일교회에 기도 제목을 나눠 주세요. 이름은 적지 않으셔도 됩니다.">
+<meta name="theme-color" content="#050d33">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="성일교회">
+<meta property="og:title" content="기도 요청 | 성일교회">
+<meta property="og:description" content="성일교회에 기도 제목을 나눠 주세요. 이름은 적지 않으셔도 됩니다.">
+<meta property="og:image" content="https://sungilchurch.org/assets/img/sanctuary.jpg">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="apple-touch-icon" href="../assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="logo" href="../"><img src="../assets/img/logo.png" alt="성일교회 홈" width="476" height="84"></a>
+		<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+		<nav class="nav" id="nav" aria-label="주 메뉴"><ul><li><a href="../about/">교회 소개</a></li><li><a href="../sermons/">설교</a></li><li><a href="../#visit">예배 안내</a></li><li><a href="../newcomers/">새가족</a></li></ul></nav>
+	</div>
+</header>
+<main id="main">
+<section class="banner">
+	<div class="wrap-narrow">
+		<p class="eyebrow">기도 요청</p>
+		<h1>함께 기도하겠습니다</h1>
+		<p>기도가 필요한 제목을 나눠 주세요. 이름은 적지 않으셔도 됩니다.</p>
+	</div>
+</section>
+<section class="section">
+	<div class="wrap-narrow">
+		<form class="form" action="https://formsubmit.co/sokkgi@gmail.com" method="POST">
+			<input type="hidden" name="_subject" value="[성일교회] 기도 요청">
+			<input type="hidden" name="_template" value="table">
+			<input type="hidden" name="_next" value="https://sungilchurch.org/thanks/" data-next>
+			<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+			<div class="field"><label for="f-name">이름 <span class="opt">(선택)</span></label><input id="f-name" name="이름" autocomplete="name"></div>
+			<div class="field"><label for="f-tel">연락처 <span class="opt">(선택)</span></label><input id="f-tel" name="연락처" type="tel" autocomplete="tel" inputmode="tel"></div>
+			<div class="field"><label for="f-msg">기도 제목</label><textarea id="f-msg" name="기도 제목" required></textarea></div>
+			<p class="note">보내주신 기도 제목은 교회로 전달됩니다. 연락을 원하시면 연락처를 함께 남겨 주세요.</p>
+			<button class="btn btn-blue" type="submit">기도 요청 보내기</button>
+		</form>
+		<script>document.querySelectorAll('[data-next]').forEach(function(i){i.value=new URL('../thanks/',location.href).href;});</script>
+	</div>
+</section>
+</main>
+<footer class="site-footer">
+	<div class="wrap-narrow">
+		<img src="../assets/img/logo-white.png" alt="성일교회 — Working with Holy Spirit Church" width="478" height="140">
+		<p class="name">성령과 함께 일하는 교회</p>
+		<p><a href="https://maps.google.com/?q=2666+W+Pico+Blvd+Los+Angeles+CA+90006" target="_blank" rel="noopener">2666 W Pico Blvd, Los Angeles, CA 90006</a><br><a href="tel:+16266792115">626-679-2115</a></p>
+		<p>주일 1부 예배 오전 8:00 · 주일 2부 예배 오전 11:00<br>금요 기도회 오후 8:00</p>
+		<p class="foot-nav"><a href="../about/">교회 소개</a><a href="../sermons/">설교</a><a href="../newcomers/">새가족 안내</a><a href="../prayer/">기도 요청</a></p>
+		<a class="yt" href="https://www.youtube.com/@wwhsc" target="_blank" rel="noopener" aria-label="성일교회 유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.6 15.1V8.9L15.8 12z"/></svg></a>
+		<p class="copy">© <span data-year>2026</span> 성일교회</p>
+	</div>
+</footer>
+<nav class="action-bar" aria-label="빠른 연결">
+	<a class="main" href="https://maps.google.com/?q=2666+W+Pico+Blvd+Los+Angeles+CA+90006" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>오시는 길</a>
+	<a href="tel:+16266792115"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>전화하기</a>
+	<a href="https://www.youtube.com/@wwhsc/live" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>라이브 예배</a>
+</nav>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

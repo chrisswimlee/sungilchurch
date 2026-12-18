@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성일교회 — 홈페이지 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --stone: #efebe7;
+    --stone-2: #dcd8d0;
+    --paper: #f6f4f0;
+    --ink: #2d313d;
+    --muted: #6b6e78;
+    --char: #1b1b1e;
+    --rule: rgba(45,49,61,.28);
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--stone); line-height: 1.65; word-break: keep-all; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+  section { padding: 120px 0; }
+  h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.25; font-weight: 500; letter-spacing: -.025em; }
+  .rule { width: 84px; height: 1px; background: var(--rule); margin: 36px 0; }
+  .big { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.5; letter-spacing: -.02em; }
+  .muted { color: var(--muted); }
+  .link { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: .12em; border-bottom: 1px solid currentColor; padding-bottom: 4px; margin-top: 36px; }
+  .link:hover { opacity: .6; }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-bottom: 18px; }
+
+  /* top bar */
+  header { background: var(--char); color: var(--stone); position: sticky; top: 0; z-index: 10; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; max-width: none; }
+  .mark { width: 42px; height: 42px; border-radius: 50%; background: var(--stone); color: var(--char); display: grid; place-items: center; font-weight: 800; font-size: 19px; letter-spacing: -.04em; }
+  nav { display: flex; gap: 30px; font-size: 16px; }
+  nav a:hover { opacity: .65; }
+
+  /* hero */
+  .hero { position: relative; color: var(--stone); min-height: 640px; display: flex; align-items: flex-end; padding: 0 0 96px;
+    background: linear-gradient(90deg, rgba(20,20,23,.94) 0%, rgba(20,20,23,.86) 34%, rgba(20,20,23,.5) 50%, rgba(20,20,23,.9) 68%, rgba(20,20,23,.96) 100%), url("https://i.ytimg.com/vi/CEW9mKFXRj8/maxresdefault.jpg") center/cover, #2a2a2e;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 75% 100%, 25% 100%, 0 calc(100% - 26px)); }
+  .hero .wrap { width: 100%; max-width: none; }
+  .wordmark { font-size: 15px; letter-spacing: .32em; font-weight: 400; margin-bottom: 18px; }
+  .wordmark b { font-weight: 800; }
+  .hero h1 { font-size: clamp(48px, 8.2vw, 104px); line-height: 1.08; font-weight: 500; letter-spacing: -.04em; }
+  .facts { display: flex; gap: 72px; margin-top: 44px; font-size: 21px; line-height: 1.5; flex-wrap: wrap; }
+  .facts h3 { font-size: 21px; font-weight: 600; margin-bottom: 2px; }
+  .facts a { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+  /* split rows */
+  .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; align-items: center; }
+  .split.flip { grid-template-columns: 1.15fr 1fr; }
+  .media { border-radius: 22px; overflow: hidden; background: var(--stone-2); }
+  .media.photo { aspect-ratio: 1/1; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 14px; padding: 24px; }
+  .player { position: relative; aspect-ratio: 16/9; background: #000; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .paper { background: var(--paper); }
+  .stone2 { background: var(--stone-2); }
+
+  /* times */
+  .times { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); margin-top: 64px; }
+  .times div { padding: 32px 0 0; }
+  .times span { font-size: 15px; color: var(--muted); }
+  .times strong { display: block; font-size: clamp(34px, 4.4vw, 54px); font-weight: 500; letter-spacing: -.04em; line-height: 1.2; }
+
+  /* sermon list */
+  .rows { margin-top: 56px; border-top: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: 150px 1fr auto; gap: 28px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); transition: padding .2s; }
+  .row:hover { padding-left: 10px; }
+  .row img { border-radius: 10px; aspect-ratio: 16/9; object-fit: cover; }
+  .row h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .row p { font-size: 15px; color: var(--muted); }
+  .row time { font-size: 15px; color: var(--muted); }
+
+  /* ministries */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
+  .three h3 { font-size: 26px; font-weight: 500; letter-spacing: -.02em; padding-top: 24px; border-top: 1px solid var(--rule); margin-bottom: 10px; }
+  .three p { color: var(--muted); }
+  .three .link { margin-top: 22px; }
+
+  /* dark band */
+  .band { background: var(--ink); color: var(--stone); }
+  .band .label, .band .muted { color: rgba(239,235,231,.6); }
+  .band .rule { background: rgba(239,235,231,.3); }
+  .band blockquote { font-size: clamp(26px, 3.6vw, 46px); line-height: 1.4; font-weight: 500; letter-spacing: -.03em; max-width: 900px; }
+  .band cite { display: block; font-style: normal; margin-top: 28px; font-size: 14px; letter-spacing: .16em; opacity: .6; }
+
+  .creds { list-style: none; padding: 0; margin-top: 36px; border-top: 1px solid var(--rule); font-size: 16px; }
+  .creds li { padding: 13px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; }
+  .creds span { color: var(--muted); white-space: nowrap; }
+
+  .map { aspect-ratio: 5/4; }
+  .map iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(.9) contrast(.95); }
+  dl { display: grid; gap: 22px; margin-top: 8px; }
+  dt { font-size: 13px; letter-spacing: .14em; color: var(--muted); font-weight: 600; }
+  dd { margin: 2px 0 0; font-size: 21px; letter-spacing: -.01em; }
+
+  footer { background: var(--char); color: rgba(239,235,231,.7); padding: 72px 0 44px; font-size: 15px; }
+  footer .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
+  footer h4 { color: var(--stone); font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+  footer .copy { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(239,235,231,.14); font-size: 13px; display: flex; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 22px; }
+    section { padding: 76px 0; }
+    nav { gap: 18px; font-size: 14px; }
+    nav a:nth-child(n+4) { display: none; }
+    .hero { min-height: 560px; padding-bottom: 72px; }
+    .facts { gap: 26px; font-size: 18px; }
+    .facts h3 { font-size: 18px; }
+    .split, .split.flip, .three, footer .grid { grid-template-columns: 1fr; gap: 40px; }
+    .split.flip .media { order: 2; }
+    .times { grid-template-columns: 1fr; }
+    .times div { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+    .row { grid-template-columns: 104px 1fr; gap: 16px; }
+    .row time { display: none; }
+    .row h3 { font-size: 18px; }
+    .rule { margin: 26px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#" aria-label="성일교회">성</a>
+    <nav>
+      <a href="#about">소개</a>
+      <a href="#sermons">설교</a>
+      <a href="#ministries">사역</a>
+      <a href="#pastor">담임 목사</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="wordmark"><b>성일</b>교회 · WORKING WITH HOLY SPIRIT</div>
+    <h1>성령과 함께<br>일하는 교회</h1>
+    <div class="facts">
+      <div><h3>위치</h3><a href="#visit">2666 W Pico Blvd<br>Los Angeles, CA 90006</a></div>
+      <div><h3>예배</h3>주일 오전 8:00, 11:00<br>금요 기도회 오후 8:00</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>처음 오셨나요?</h2>
+        <div class="rule"></div>
+        <p class="big">누구든지 환영합니다. 성일교회는 로스앤젤레스 한인타운 피코 길에 있는 감리교회입니다.</p>
+        <p class="muted" style="margin-top:18px">처음 방문하시는 분도 부담 없이 예배에 함께하실 수 있습니다. 주차는 건물 뒷편을 이용해 주세요.</p>
+        <a class="link" href="#visit">방문 안내</a>
+      </div>
+      <div class="media photo">교회 사진<br>(예배 또는 성도 사진을 보내 주시면 넣겠습니다)</div>
+    </div>
+    <div class="times">
+      <div><span>주일 1부 예배</span><strong>오전 8:00</strong></div>
+      <div><span>주일 2부 예배</span><strong>오전 11:00</strong></div>
+      <div><span>금요 기도회 · 유튜브 라이브</span><strong>오후 8:00</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="sermons">
+  <div class="wrap">
+    <div class="split flip">
+      <div class="media player">
+        <iframe src="https://www.youtube.com/embed/CEW9mKFXRj8" title="최신 설교" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div>
+        <h2>주일 설교</h2>
+        <div class="rule"></div>
+        <p class="big">예배에 함께하지 못하셨다면 이석기 목사의 설교를 유튜브에서 다시 들으실 수 있습니다.</p>
+        <a class="link" href="https://www.youtube.com/@wwhsc/videos">지난 설교 보기</a>
+      </div>
+    </div>
+    <div class="rows">
+      <a class="row" href="https://www.youtube.com/watch?v=R9BUk80CHSg"><img src="https://i.ytimg.com/vi/R9BUk80CHSg/mqdefault.jpg" alt=""><div><h3>하나님의 나라와 마귀나라</h3><p>마가복음 3:20–30</p></div><time>2026. 7. 26</time></a>
+      <a class="row" href="https://www.youtube.com/watch?v=Y6Qya03npK4"><img src="https://i.ytimg.com/vi/Y6Qya03npK4/mqdefault.jpg" alt=""><div><h3>디사이플 콜링</h3><p>마가복음 3:11–20</p></div><time>2026. 7. 19</time></a>
+      <a class="row" href="https://www.youtube.com/watch?v=vDeaZIi-SfI"><img src="https://i.ytimg.com/vi/vDeaZIi-SfI/mqdefault.jpg" alt=""><div><h3>손마른자… 일하라!</h3><p>마가복음 3:1–10</p></div><time>2026. 7. 12</time></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="label">스가랴 4:6</div>
+    <blockquote>이는 힘으로 되지 아니하며 능력으로 되지 아니하고 오직 나의 영으로 되느니라</blockquote>
+  </div>
+</section>
+
+<section id="ministries">
+  <div class="wrap">
+    <h2>함께 예배하고, 기도하고, 보냅니다.</h2>
+    <div class="three">
+      <div><h3>주일 예배</h3><p>매주 주일 오전 8시와 11시, 말씀 중심의 예배로 모입니다.</p><a class="link" href="#sermons">설교 듣기</a></div>
+      <div><h3>금요 기도회</h3><p>매주 금요일 저녁 8시, 찬양과 기도의 자리가 열립니다. 유튜브로도 함께하실 수 있습니다.</p><a class="link" href="https://www.youtube.com/@wwhsc/live">라이브 보기</a></div>
+      <div><h3>아프리카 선교</h3><p>아프리카 선교 현장의 소식을 영상으로 나눕니다.</p><a class="link" href="https://www.youtube.com/@wwhsc/playlists">선교 영상 보기</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="stone2" id="pastor">
+  <div class="wrap">
+    <div class="split flip">
+      <div class="media photo" style="background:#cdc8be">담임 목사 사진<br>(사진을 보내 주시면 넣겠습니다)</div>
+      <div>
+        <div class="label">담임 목사</div>
+        <h2>이석기 목사</h2>
+        <div class="rule"></div>
+        <p>생수의 강 교회 부목사로 섬긴 후, 현재 성령과 함께 일하는 교회(성일교회)의 담임 목사로 목회에 전념하고 있습니다. 아내 이영숙 사모, 자녀 이수영과 함께 성도들과 한마음으로 믿음의 길을 걸어가고 있습니다.</p>
+        <ul class="creds">
+          <li>감리교신학대학 졸업 <span>1991</span></li>
+          <li>연세대학교 연합신학대학원 졸업 <span>1993</span></li>
+          <li>대한민국 육군 군종목사 <span>1996–1999</span></li>
+          <li>미국 풀러신학교 수학 <span>Th.M.</span></li>
+        </ul>
+        <a class="link" href="https://sungilchurch.org/about/">교회 소개 더보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>이번 주일에 뵙겠습니다.</h2>
+        <div class="rule"></div>
+        <dl>
+          <div><dt>주소</dt><dd>2666 W Pico Blvd<br>Los Angeles, CA 90006</dd></div>
+          <div><dt>주차</dt><dd>건물 뒷편 주차장</dd></div>
+          <div><dt>전화</dt><dd><a href="tel:+16266792115">626-679-2115</a></dd></div>
+        </dl>
+        <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=2666+W+Pico+Blvd,+Los+Angeles,+CA+90006">길 찾기</a>
+      </div>
+      <div class="media map"><iframe loading="lazy" title="지도" src="https://www.google.com/maps?q=2666+W+Pico+Blvd,+Los+Angeles,+CA+90006&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div><h4>성일교회</h4><p>성령과 함께 일하는 교회<br>Working with Holy Spirit Church</p></div>
+      <div><h4>예배 시간</h4><p>주일 1부 오전 8:00<br>주일 2부 오전 11:00<br>금요 기도회 오후 8:00</p></div>
+      <div><h4>연락처</h4><p>2666 W Pico Blvd<br>Los Angeles, CA 90006<br>626-679-2115</p></div>
+    </div>
+    <div class="copy"><span>© 2026 성일교회</span><a href="https://www.youtube.com/@wwhsc">YouTube</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "WordPress.com": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+      ]
+    }
+  }
+}
