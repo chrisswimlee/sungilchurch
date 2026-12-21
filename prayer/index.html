@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>기도 요청 | 성일교회</title>
 <meta name="description" content="성일교회에 기도 제목을 나눠 주세요. 이름은 적지 않으셔도 됩니다.">
-<meta name="theme-color" content="#050d33">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="성일교회">
@@ -16,7 +15,7 @@
 <link rel="apple-touch-icon" href="../assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -25,7 +24,18 @@
 	<div class="wrap">
 		<a class="logo" href="../"><img src="../assets/img/logo.png" alt="성일교회 홈" width="476" height="84"></a>
 		<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-		<nav class="nav" id="nav" aria-label="주 메뉴"><ul><li><a href="../about/">교회 소개</a></li><li><a href="../sermons/">설교</a></li><li><a href="../#visit">예배 안내</a></li><li><a href="../newcomers/">새가족</a></li></ul></nav>
+		<nav class="nav" id="nav" aria-label="주 메뉴">
+			<ul>
+				<li><a href="../about/">교회 소개</a></li>
+				<li><a href="../#visit">예배 안내</a></li>
+				<li><a href="../sermons/">설교</a></li>
+				<li><a href="../newcomers/">새가족</a></li>
+				<li><a href="../#place">오시는 길</a></li>
+			</ul>
+		</nav>
+		<a class="live-link" href="https://www.youtube.com/@wwhsc/live" target="_blank" rel="noopener">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5"/><path d="M10 8.5v7l6-3.5Z"/></svg>라이브 예배
+		</a>
 	</div>
 </header>
 <main id="main">
@@ -47,9 +57,8 @@
 			<div class="field"><label for="f-tel">연락처 <span class="opt">(선택)</span></label><input id="f-tel" name="연락처" type="tel" autocomplete="tel" inputmode="tel"></div>
 			<div class="field"><label for="f-msg">기도 제목</label><textarea id="f-msg" name="기도 제목" required></textarea></div>
 			<p class="note">보내주신 기도 제목은 교회로 전달됩니다. 연락을 원하시면 연락처를 함께 남겨 주세요.</p>
-			<button class="btn btn-blue" type="submit">기도 요청 보내기</button>
+			<button class="btn btn-primary" type="submit">기도 요청 보내기</button>
 		</form>
-		<script>document.querySelectorAll('[data-next]').forEach(function(i){i.value=new URL('../thanks/',location.href).href;});</script>
 	</div>
 </section>
 </main>
